@@ -18,11 +18,29 @@ class Event(BaseModel):
 class UserProfile(BaseModel):
     id: int
     name: str
+    email: Optional[str] = None
     age: int
     city: str
     bio: str
     interests: List[str]
     profile_image: Optional[str] = None
+
+class UserCreate(BaseModel):
+    name: str
+    email: str
+    age: int
+    city: str
+    bio: str
+
+class UserUpdate(BaseModel):
+    name: Optional[str] = None
+    age: Optional[int] = None
+    city: Optional[str] = None
+    bio: Optional[str] = None
+    profile_image: Optional[str] = None
+
+class InterestsUpdate(BaseModel):
+    interests: List[str]
 
 class Match(BaseModel):
     user: UserProfile
