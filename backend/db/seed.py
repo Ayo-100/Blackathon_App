@@ -5,7 +5,10 @@ from db.init_db import init
 INTERESTS = [
     "tech", "music", "networking", "afrobeats", "community",
     "fitness", "food", "design", "art", "dance", "gaming",
-    "entrepreneurship", "travel", "fashion", "film"
+    "entrepreneurship", "travel", "fashion", "film",
+    "sports", "photography", "cooking", "wellness", "yoga",
+    "comedy", "poetry", "investing", "real estate", "content creation",
+    "volunteering", "brunch", "nightlife", "podcasts", "hiking",
 ]
 
 USERS = [
