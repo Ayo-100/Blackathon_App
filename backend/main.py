@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from routers import events, users, matches, interests
 
-app = FastAPI(title="Blackathan Community App API")
+app = FastAPI(title="Blackathan Community App API", redirect_slashes=True)
 
 app.add_middleware(
     CORSMiddleware,
