@@ -63,6 +63,11 @@ def save_events_to_db(raw: list[dict], db: Session) -> list[DBEvent]:
     return saved
 
 
+def _events_from_db(db: Session, limit: int) -> list[Event]:
+    events = db.query(DBEvent).limit(limit).all()
+    return [db_event_to_schema(e, i) for i, e in enumerate(events)]
+
+
 def db_event_to_schema(event: DBEvent, index: int) -> Event:
     return Event(
         id=event.id,
@@ -88,12 +93,12 @@ async def get_events(
     try:
         raw = await asyncio.to_thread(_scrape_sync, city, limit)
         if not raw:
-            return MOCK_EVENTS
+            return _events_from_db(db, limit)
         saved = save_events_to_db(raw, db)
         return [db_event_to_schema(e, i) for i, e in enumerate(saved)]
     except Exception as e:
         print(f"[scraper error] {type(e).__name__}: {e}")
-        return MOCK_EVENTS
+        return _events_from_db(db, limit)
 
 
 @router.get("/{event_id}", response_model=Event)
