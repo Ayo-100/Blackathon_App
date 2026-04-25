@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "roots.",
+    "slug": "roots-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "backgroundColor": "#0D0D18",
+    "splash": {
+      "backgroundColor": "#0D0D18",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.blackathon.roots"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0D0D18"
+      },
+      "package": "com.blackathon.roots"
+    }
+  }
+}
