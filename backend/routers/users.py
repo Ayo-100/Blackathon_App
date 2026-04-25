@@ -13,25 +13,82 @@ def format_user(user: User) -> UserProfile:
         name=user.name,
         email=user.email,
         age=user.age,
+        date_of_birth=user.date_of_birth,
         city=user.city,
         bio=user.bio,
         profile_image=user.profile_image,
+        mission=user.mission,
+        mode=user.mode,
         interests=[i.name for i in user.interests],
+        pronouns=user.pronouns,
+        sexuality=user.sexuality,
+        energy=user.energy,
+        recharge=user.recharge,
+        love_language=user.love_language,
+        zodiac=user.zodiac,
+        myers_briggs=user.myers_briggs,
+        city_duration=user.city_duration,
+        children=user.children,
+        pets=user.pets,
+        drinking=user.drinking,
+        smoking=user.smoking,
+        fitness_level=user.fitness_level,
+        industry=user.industry,
+        work_style=user.work_style,
+        career_ambition=user.career_ambition,
+        group_role=user.group_role,
+        priorities=user.priorities,
     )
 
 
 @router.post("/", response_model=UserProfile, status_code=201)
 def create_user(body: UserCreate, db: Session = Depends(get_db)):
-    existing = db.query(User).filter(User.email == body.email).first()
-    if existing:
-        raise HTTPException(status_code=400, detail="Email already registered")
+    if body.email:
+        existing = db.query(User).filter(User.email == body.email).first()
+        if existing:
+            raise HTTPException(status_code=400, detail="Email already registered")
+
     user = User(
         name=body.name,
         email=body.email,
         age=body.age,
-        city=body.city,
-        bio=body.bio,
+        date_of_birth=body.date_of_birth,
+        city=body.city or "Philadelphia, PA",
+        bio=body.bio or body.mission,
+        mission=body.mission,
+        mode=body.mode,
+        pronouns=body.pronouns,
+        sexuality=body.sexuality,
+        energy=body.energy,
+        recharge=body.recharge,
+        love_language=body.love_language,
+        zodiac=body.zodiac,
+        myers_briggs=body.myers_briggs,
+        city_duration=body.city_duration,
+        children=body.children,
+        pets=body.pets,
+        drinking=body.drinking,
+        smoking=body.smoking,
+        fitness_level=body.fitness,
+        industry=body.industry,
+        work_style=body.work_style,
+        career_ambition=body.career_ambition,
+        group_role=body.group_role,
+        priorities=body.priorities,
     )
+
+    # Handle interests
+    if body.interests:
+        interest_objs = []
+        for name in body.interests:
+            interest = db.query(Interest).filter(Interest.name == name.lower()).first()
+            if not interest:
+                interest = Interest(name=name.lower())
+                db.add(interest)
+                db.flush()
+            interest_objs.append(interest)
+        user.interests = interest_objs
+
     db.add(user)
     db.commit()
     db.refresh(user)

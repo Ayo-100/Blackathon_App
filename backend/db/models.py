@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String, Text, ForeignKey, Table
+from sqlalchemy.dialects.postgresql import JSON
 from sqlalchemy.orm import relationship
 from db.database import Base
 
@@ -32,11 +33,42 @@ class User(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, nullable=False)
-    email = Column(String, unique=True, nullable=False)
-    age = Column(Integer)
-    city = Column(String)
-    bio = Column(Text)
+    email = Column(String, unique=True, nullable=True)
+    age = Column(Integer, nullable=True)
+    date_of_birth = Column(String, nullable=True)
+    city = Column(String, nullable=True)
+    bio = Column(Text, nullable=True)
     profile_image = Column(String, nullable=True)
+    mission = Column(Text, nullable=True)
+    mode = Column(String, nullable=True)
+
+    # Identity
+    pronouns = Column(String, nullable=True)
+    sexuality = Column(String, nullable=True)
+    energy = Column(String, nullable=True)
+    recharge = Column(JSON, nullable=True)
+    love_language = Column(String, nullable=True)
+
+    # Vibe
+    zodiac = Column(String, nullable=True)
+    myers_briggs = Column(String, nullable=True)
+
+    # Lifestyle
+    city_duration = Column(String, nullable=True)
+    children = Column(String, nullable=True)
+    pets = Column(String, nullable=True)
+    drinking = Column(String, nullable=True)
+    smoking = Column(String, nullable=True)
+    fitness_level = Column(String, nullable=True)
+
+    # Work
+    industry = Column(JSON, nullable=True)
+    work_style = Column(String, nullable=True)
+    career_ambition = Column(String, nullable=True)
+    group_role = Column(String, nullable=True)
+
+    # Priorities
+    priorities = Column(JSON, nullable=True)
 
     interests = relationship("Interest", secondary=user_interests, back_populates="users")
     events = relationship("Event", secondary=event_attendees, back_populates="attendees")
