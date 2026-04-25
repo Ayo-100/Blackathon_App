@@ -150,10 +150,10 @@ export default function OnboardScreen({ navigation }) {
             <Text style={s.fieldLabel}>YOUR NAME</Text>
             <TextInput value={name} onChangeText={setName} placeholder="your name" placeholderTextColor="rgba(255,255,255,0.25)" style={s.textInput} />
             <Text style={s.fieldLabel}>DATE OF BIRTH</Text>
-            <TextInput value={dob} onChangeText={setDob} placeholder="YYYY-MM-DD" placeholderTextColor="rgba(255,255,255,0.25)" style={s.textInput} keyboardType="numeric" />
-            {dob && calcAge(dob) && (
+            <TextInput value={dob} onChangeText={setDob} placeholder="YYYY-MM-DD" placeholderTextColor="rgba(255,255,255,0.25)" style={s.textInput} keyboardType="numbers-and-punctuation" />
+            {dob && calcAge(dob) != null && calcAge(dob) > 0 ? (
               <Text style={s.agePreview}>age: {calcAge(dob)}</Text>
-            )}
+            ) : null}
             <Text style={[s.fieldLabel, { marginTop: spacing.lg }]}>PRONOUNS</Text>
             <ChipSelector options={ONBOARDING_DATA.pronouns} selected={pronouns} onToggle={(v) => toggle(setPronouns, v, false)} />
           </ScrollView>
